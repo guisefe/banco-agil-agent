@@ -18,10 +18,7 @@ def index(report: dict[str, Any]) -> dict[str, Any]:
 
 def compare(before: dict[str, Any], after: dict[str, Any]) -> dict[str, int]:
     left, right = index(before), index(after)
-    if (
-        left.keys() != right.keys()
-        or before["dataset_sha256"] != after["dataset_sha256"]
-    ):
+    if left.keys() != right.keys() or before["dataset_sha256"] != after["dataset_sha256"]:
         raise ValueError("Dataset mismatch")
     counts = Counter({"fixed": 0, "regressed": 0, "still_failed": 0, "still_passed": 0})
     for key, old in left.items():

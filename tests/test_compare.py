@@ -9,9 +9,7 @@ def report(*flags: bool) -> dict[str, Any]:
     return {
         "mode": "local",
         "dataset_sha256": "sample",
-        "results": [
-            {"case": {"id": str(i)}, "passed": flag} for i, flag in enumerate(flags)
-        ],
+        "results": [{"case": {"id": str(i)}, "passed": flag} for i, flag in enumerate(flags)],
     }
 
 

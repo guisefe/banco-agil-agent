@@ -23,6 +23,10 @@ As sete falhas restantes são paráfrases. Algumas são recusadas; outras têm i
 mas a entidade ou o valor não foi extraído. A confirmação protege valores interpretados pela LLM;
 a política de crédito continua independente do interpretador.
 
+## O que mudou em cada caso
+
+Execute `python -m evaluation.compare` na raiz para conferir os veredictos salvos por ID, sem chamar a API. Nos mesmos 50 casos locais, 13 passaram de erro para acerto, 30 continuaram corretos, 7 continuaram incorretos e nenhum regrediu. O programa rejeita referências diferentes, IDs duplicados ou hashes de dataset divergentes. Esta leitura dos relatórios não reexecuta o interpretador.
+
 ## Limites da comparação
 
 Este é um conjunto de desenvolvimento escrito durante a implementação, usado para orientar
